@@ -258,7 +258,7 @@ export async function POST(req: NextRequest) {
         </div>
 
         <div class="footer">
-          Gamca Centre Concierge Portal &bull; gamcacentre9@gmail.com &bull; +92 307 925 44 22
+          Gamca Centre Concierge Portal &bull; gamcacentre9@gmail.com &bull; +92 349 698 78 31
         </div>
       </div>
     </body>
