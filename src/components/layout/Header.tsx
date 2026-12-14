@@ -39,6 +39,7 @@ export default function Header() {
     { name: "Medical Centers", href: "/medical-centers", hasSubmenu: true },
     { name: "Medical Process", href: "/medical-process" },
     { name: "Documents", href: "/required-documents" },
+    { name: "Guides", href: "/blog" },
     { name: "FAQs", href: "/faqs" },
     { name: "Contact", href: "/contact-us" },
   ];

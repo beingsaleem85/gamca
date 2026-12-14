@@ -109,29 +109,29 @@ export function getCityGuide(cityName: string): {
 
   const cityGuides: Record<string, { overview: string; districts: string; bookingNote: string }> = {
     Lahore: {
-      overview: `Lahore is one of Pakistan's primary Wafid GAMCA medical hubs, hosting ${count} accredited diagnostic clinics. Candidates traveling from Central Punjab, Sheikhupura, Kasur, and Okara frequently select Lahore as their preferred examination city.`,
-      districts: `Clinics are conveniently concentrated around key medical corridors including Jail Road, Gulberg, Johar Town, and Ferozepur Road, accessible from major bus terminals and transit arteries.`,
-      bookingNote: `Under Wafid regulations, your appointment token will assign you to one of the ${count} approved centers in Lahore at random. Once booked, you must take your original passport, CNIC, and printed token slip directly to the assigned clinic.`,
+      overview: `Lahore has ${count} Wafid approved GAMCA medical centres, the longest list in Punjab. Candidates from Sheikhupura, Kasur and Okara usually travel to Lahore for their test.`,
+      districts: `Most of the centres sit in Johar Town and Allama Iqbal Town, with others in Faisal Town, Old Muslim Town and Quaid-e-Azam Town, so check which side of the city your slip names before you travel.`,
+      bookingNote: `When you book a token for Lahore, Wafid assigns one of these ${count} centres. You cannot pick the exact clinic, but your slip shows its name and address before you travel. Bring your original passport, CNIC, photos and the printed slip.`,
     },
     Karachi: {
-      overview: `Karachi features ${count} official Wafid-approved medical centers providing visa health screening for candidates across Sindh and Balochistan. It is the premier examination hub for expatriates traveling to Saudi Arabia, UAE, Oman, and Qatar.`,
-      districts: `Approved diagnostic centers are situated in central commercial areas such as PECHS, Saddar, Clifton, and Shahrah-e-Faisal, making them easily reachable via public transport and intercity routes.`,
-      bookingNote: `Applicants cannot pick a particular Karachi diagnostic clinic manually; the central Wafid digital system automatically allocates one of the ${count} authorized facilities upon token issuance.`,
+      overview: `Karachi has ${count} Wafid approved GAMCA medical centres, serving candidates from across Sindh and Balochistan.`,
+      districts: `Most are in PECHS Block 6 and along Shahrah-e-Faisal, with a second group in DHA Phase II Extension and single centres on Korangi Road and Shaheed-e-Millat Road.`,
+      bookingNote: `Your Wafid token assigns the centre, and the slip names it. Check whether it is in PECHS or DHA before you leave, since the two are a long drive apart in traffic.`,
     },
     Islamabad: {
-      overview: `Islamabad operates ${count} accredited GAMCA Wafid examination clinics serving applicants from the Islamabad Capital Territory (ICT), northern Punjab districts, and Azad Jammu & Kashmir (AJK).`,
-      districts: `Centers are located in prominent administrative and commercial sectors including Blue Area, G-8 Markaz, and I-8, providing modern diagnostic labs and fast test processing.`,
-      bookingNote: `Select Islamabad on the medical token booking form to be assigned an appointment at one of the capital's authorized Wafid medical centers.`,
+      overview: `Islamabad has ${count} Wafid approved GAMCA medical centres, used by candidates from the capital, northern Punjab and Azad Kashmir.`,
+      districts: `They are spread across sectors: G-8, G-9 and G-10, I-11, Blue Area and H-8, with one in Soan Gardens near the expressway. Parking in G-8 and Blue Area fills early, so public transport or a ride service is often quicker.`,
+      bookingNote: `Wafid assigns your centre when the token is booked, and the slip shows its sector and address. Candidates who live in Rawalpindi can book in either city.`,
     },
     Rawalpindi: {
-      overview: `Rawalpindi hosts ${count} approved Wafid diagnostic clinics, functioning as a vital examination center for candidates from Rawalpindi division, Attock, Chakwal, Jhelum, and AJK expatriates.`,
-      districts: `Facilities are primarily located along Murree Road, Saddar Cantonment, and Peshawar Road with direct access from the Rawalpindi railway station and regional bus stands.`,
-      bookingNote: `Token issuance assigns candidates to an authorized Rawalpindi clinic. Be sure to verify your appointment date and arrive early with your original documents.`,
+      overview: `Rawalpindi has ${count} Wafid approved GAMCA medical centres, serving Rawalpindi division, Attock, Chakwal, Jhelum and Azad Kashmir.`,
+      districts: `More than half are in Satellite Town, with others on Murree Road, Peshawar Road, IJP Road, Shakrial, Rawal Town and in the Cantonment. Because so many centres share Satellite Town, read the full address on your slip, not just the name.`,
+      bookingNote: `Express Medical Centre in Rawalpindi (Dhok Dalal) is a different clinic from Express Medical Center in Peshawar. Living between the twin cities? You can also book in Islamabad.`,
     },
     Peshawar: {
-      overview: `Peshawar is the foremost Wafid medical screening hub in Khyber Pakhtunkhwa (KPK), with ${count} accredited examination centers catering to thousands of overseas workers annually.`,
-      districts: `Clinics are concentrated around University Road, Dabgari Gardens, and Hayatabad, providing accessible healthcare screening for candidates from Peshawar, Mardan, Charsadda, and the merged tribal districts.`,
-      bookingNote: `Your Wafid token will designate one of Peshawar's ${count} certified centers. Ensure that your candidate name and passport number match your token slip exactly.`,
+      overview: `Peshawar has ${count} Wafid approved GAMCA medical centres, the largest list in Pakistan, serving candidates from across Khyber Pakhtunkhwa including Mardan, Charsadda and the merged districts.`,
+      districts: `The centres run along University Road, Ring Road and in Hayatabad, with others on GT Road, Saddar Road and in Sufaid Dheri.`,
+      bookingNote: `With ${count} centres, the one on your slip may be far from where you stay, so check the address the evening before. Candidates from Swat and Dir can also book in Chakdara.`,
     },
     Multan: {
       overview: `Multan serves as the major Gulf medical examination destination for South Punjab, housing ${count} certified Wafid centers. It accommodates candidates from Khanewal, Muzaffargarh, Lodhran, and Vehari.`,

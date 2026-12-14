@@ -25,7 +25,9 @@ export const metadata = constructMetadata({
 });
 
 export default function HomePage() {
-  const topCenters = getAllMedicalCenters().slice(0, 6);
+  const allCenters = getAllMedicalCenters();
+  const topCenters = allCenters.slice(0, 6);
+  const centerCount = allCenters.length;
 
   const howItWorksSteps = [
     {
@@ -54,12 +56,12 @@ export default function HomePage() {
     {
       icon: Clock,
       title: "Fast & Priority Handling",
-      desc: "Instant processing assistance to ensure you get your medical token without delays or errors.",
+      desc: "We follow the Wafid booking steps for you, so you get your medical token without queues or typing errors.",
     },
     {
       icon: ShieldCheck,
-      title: "Wafid Aligned & Reliable",
-      desc: "Full adherence to official Wafid and GCC health council examination rules in Pakistan.",
+      title: "Details Checked Before Booking",
+      desc: "We check your details against your passport before booking, so the slip matches and is not refused at the centre.",
     },
     {
       icon: MessageCircle,
@@ -96,8 +98,38 @@ export default function HomePage() {
     },
   ];
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqList.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "GAMCA (Wafid) medical token booking",
+    serviceType: "Medical appointment booking assistance",
+    provider: { "@id": `${siteConfig.url}/#organization` },
+    areaServed: { "@type": "Country", name: "Pakistan" },
+    url: `${siteConfig.url}/book-medical-token`,
+    offers: {
+      "@type": "Offer",
+      price: "4500",
+      priceCurrency: "PKR",
+      url: `${siteConfig.url}/book-medical-token`,
+    },
+  };
+
   return (
     <div className="min-h-screen bg-[#FAF9F6] pt-20 overflow-x-hidden w-full max-w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqSchema, serviceSchema]) }}
+      />
       
       {/* 1. HOMEPAGE HERO SECTION */}
       <section className="relative bg-gradient-to-b from-[#FAF9F6] via-white to-[#F3F4F6] text-[#061224] pt-16 pb-24 border-b border-slate-200 overflow-hidden w-full max-w-full">
@@ -127,11 +159,11 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-4xl font-extrabold tracking-tight text-[#061224] leading-snug">
-                Get Your <span className="gold-gradient-text">Wafid Medical Token</span><br className="hidden sm:block" /> Fast &amp; Hassle-Free
+                GAMCA (Wafid) <span className="gold-gradient-text">Medical Token Booking</span><br className="hidden sm:block" /> in Pakistan
               </h1>
 
               <p className="text-base sm:text-lg text-slate-700 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium">
-                Your trusted assistance for Wafid/GAMCA medical appointment token processing in Pakistan. Premium, reliable, and priority concierge support for all GCC candidates.
+                Get your GAMCA medical token from any city in Pakistan without standing in queues. Send your passport and visa details on our form, and we book your Wafid appointment and send the slip to your WhatsApp.
               </p>
 
               {/* Fee & Step Banner from User Spec */}
@@ -177,7 +209,7 @@ export default function HomePage() {
                   <CheckCircle2 className="w-4 h-4 text-amber-600" /> 11 Pakistan Cities
                 </span>
                 <span className="flex items-center gap-1.5 whitespace-nowrap">
-                  <CheckCircle2 className="w-4 h-4 text-amber-600" /> Official Format Support
+                  <CheckCircle2 className="w-4 h-4 text-amber-600" /> Slip Sent as the Wafid PDF
                 </span>
               </div>
 
@@ -200,7 +232,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="text-center space-y-1">
-                  <h3 className="text-xl font-extrabold text-[#061224] tracking-wide">{siteConfig.name}</h3>
+                  <p className="text-xl font-extrabold text-[#061224] tracking-wide">{siteConfig.name}</p>
                   <p className="text-xs text-amber-700 uppercase tracking-widest font-bold">{siteConfig.tagline}</p>
                 </div>
 
@@ -245,8 +277,8 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-center">
             
             <div className="p-3 sm:p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 shadow-sm">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#061224] font-mono block">100%</span>
-              <span className="text-[10px] sm:text-xs text-amber-900 font-bold uppercase tracking-wider block">Wafid Compliant</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#061224] font-mono block">{centerCount}</span>
+              <span className="text-[10px] sm:text-xs text-amber-900 font-bold uppercase tracking-wider block">Approved Centres Listed</span>
             </div>
 
             <div className="p-3 sm:p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 shadow-sm">
@@ -368,6 +400,24 @@ export default function HomePage() {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* 5b. URDU SUMMARY */}
+      <section className="pb-16 bg-[#FAF9F6] w-full max-w-full overflow-hidden">
+        <div
+          dir="rtl"
+          lang="ur"
+          className="max-w-3xl mx-auto px-6 py-8 bg-white rounded-2xl border border-amber-500/30 shadow-sm text-right space-y-3"
+        >
+          <h2 className="text-2xl font-bold text-[#061224]">گیمکا میڈیکل ٹوکن، آسان طریقے سے</h2>
+          <ul className="list-disc pr-5 space-y-2 text-base text-slate-700 leading-loose">
+            <li>پاکستان کے کسی بھی شہر سے گیمکا (وافد) میڈیکل ٹوکن حاصل کریں۔</li>
+            <li>فارم میں اپنے پاسپورٹ اور ویزا کی تفصیل بھیجیں۔</li>
+            <li>فیس ادا کریں اور ادائیگی کا اسکرین شاٹ اپ لوڈ کریں۔</li>
+            <li>ہم آپ کی وافد اپائنٹمنٹ بک کر کے سلپ واٹس ایپ پر بھیج دیتے ہیں۔</li>
+            <li>مدد کے لیے پیر سے ہفتہ، صبح 9 سے رات 8 بجے تک واٹس ایپ کریں۔</li>
+          </ul>
         </div>
       </section>
 

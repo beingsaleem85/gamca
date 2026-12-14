@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (city) {
     return constructMetadata({
-      title: `Wafid Medical Centers in ${city} | GAMCA Approved Clinics – Gamca Centre`,
+      title: `GAMCA Medical Centers in ${city}: Wafid Approved List | Gamca Centre`,
       description: `Find Wafid/GAMCA approved medical examination centers in ${city}, Pakistan. Get your medical appointment token for Saudi Arabia, UAE, Qatar & other GCC countries with Gamca Centre.`,
       path: `/medical-centers/${slug}`,
     });
@@ -109,7 +109,7 @@ export default async function MedicalCenterSlugPage({ params }: PageProps) {
         />
         <MedicalCentersClient
           initialCity={city}
-          pageTitle={`Wafid Medical Centers in ${city}`}
+          pageTitle={`GAMCA (Wafid) Medical Centers in ${city}`}
           pageSubtitle={`Find Wafid/GAMCA approved medical examination centers in ${city}, Pakistan. Get your medical appointment token for Saudi Arabia, UAE, Qatar & other GCC countries with Gamca Centre.`}
         />
       </>

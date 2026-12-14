@@ -519,8 +519,11 @@ export default function BookMedicalTokenClient() {
             {/* Header Title */}
             <div>
               <h1 className="text-xl font-bold text-[#061224]">
-                Book a medical examination appointment
+                Book Your GAMCA Medical Token Online
               </h1>
+              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                Fill in the form below with the details exactly as they appear on your passport. We book your Wafid (GAMCA) medical appointment at an approved centre in your city and send the token slip to your WhatsApp. The service fee is Rs 4,500.
+              </p>
             </div>
 
             <form onSubmit={handleNextStep} className="space-y-8">

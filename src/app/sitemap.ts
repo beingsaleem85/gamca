@@ -1,45 +1,57 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { getAllMedicalCenters, getAllCitySlugs } from "@/lib/medical-centers";
+import { blogPosts } from "@/data/blog-posts";
+
+// Date the page content last changed. Update it when you edit those pages,
+// so Google sees a real change date instead of the build time.
+const PAGES_UPDATED = "2026-12-15";
+const CENTERS_UPDATED = "2026-12-15";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
-  const now = new Date();
 
-  const staticRoutes = [
-    { path: "", priority: 1.0, changeFrequency: "daily" as const },
-    { path: "/book-medical-token", priority: 0.9, changeFrequency: "daily" as const },
-    { path: "/medical-centers", priority: 0.9, changeFrequency: "daily" as const },
-    { path: "/medical-process", priority: 0.8, changeFrequency: "weekly" as const },
-    { path: "/required-documents", priority: 0.8, changeFrequency: "weekly" as const },
-    { path: "/faqs", priority: 0.8, changeFrequency: "weekly" as const },
-    { path: "/contact-us", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/medical-countries", priority: 0.8, changeFrequency: "weekly" as const },
-    { path: "/about-us", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/privacy-policy", priority: 0.3, changeFrequency: "monthly" as const },
-    { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "monthly" as const },
+  const staticPaths = [
+    "",
+    "/book-medical-token",
+    "/medical-centers",
+    "/medical-process",
+    "/required-documents",
+    "/faqs",
+    "/contact-us",
+    "/medical-countries",
+    "/about-us",
+    "/blog",
+    "/privacy-policy",
+    "/terms-and-conditions",
   ];
 
-  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${baseUrl}${route.path}`,
-    lastModified: now,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+  const staticPages = staticPaths.map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: PAGES_UPDATED,
   }));
 
-  const cityPages: MetadataRoute.Sitemap = getAllCitySlugs().map((cityObj) => ({
+  const cityPages = getAllCitySlugs().map((cityObj) => ({
     url: `${baseUrl}/medical-centers/${cityObj.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
+    lastModified: CENTERS_UPDATED,
   }));
 
-  const medicalCenterPages: MetadataRoute.Sitemap = getAllMedicalCenters().map((center) => ({
-    url: `${baseUrl}/medical-centers/${center.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
+  const seen = new Set<string>();
+  const centerPages = getAllMedicalCenters()
+    .filter((center) => {
+      if (seen.has(center.slug)) return false;
+      seen.add(center.slug);
+      return true;
+    })
+    .map((center) => ({
+      url: `${baseUrl}/medical-centers/${center.slug}`,
+      lastModified: CENTERS_UPDATED,
+    }));
+
+  const postPages = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: post.updated,
   }));
 
-  return [...staticPages, ...cityPages, ...medicalCenterPages];
+  return [...staticPages, ...cityPages, ...centerPages, ...postPages];
 }

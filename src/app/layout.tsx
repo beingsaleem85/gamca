@@ -28,24 +28,37 @@ export default function RootLayout({
   // Organization JSON-LD Schema
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Gamca Centre",
-    url: "https://www.gamcacentre.com",
-    logo: "https://www.gamcacentre.com/logo.png",
-    areaServed: "PK",
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: siteConfig.contact.phoneDisplay,
-      contactType: "customer service",
-      areaServed: "PK",
-      availableLanguage: ["English", "Urdu"],
-    },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteConfig.url}/#organization`,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/logo.png`,
+        email: siteConfig.contact.email,
+        areaServed: "PK",
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: siteConfig.contact.phone,
+          contactType: "customer service",
+          areaServed: "PK",
+          availableLanguage: ["English", "Urdu"],
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        inLanguage: "en-PK",
+        publisher: { "@id": `${siteConfig.url}/#organization` },
+      },
+    ],
   };
 
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth font-sans`}>
       <head>
-        <meta name="google-site-verification" content="PASTE_YOUR_CODE_HERE" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

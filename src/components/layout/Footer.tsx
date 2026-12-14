@@ -32,15 +32,15 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Premium GAMCA & Wafid medical appointment token assistance service for Pakistani expatriates travelling to GCC nations. Fast, reliable, and corporate concierge support.
+              Independent GAMCA (Wafid) medical token booking help for Pakistani workers travelling to GCC countries. Serving all of Pakistan online, with personal help on WhatsApp.
             </p>
           </div>
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="text-[#061224] font-bold text-base mb-4 border-l-3 border-amber-500 pl-3">
+            <p className="text-[#061224] font-bold text-base mb-4 border-l-3 border-amber-500 pl-3">
               Quick Links
-            </h3>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
               <li>
                 <Link href="/book-medical-token" className="hover:text-amber-700 transition-colors flex items-center gap-1.5 text-amber-800 font-bold">
@@ -69,6 +69,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="hover:text-amber-700 transition-colors">
+                  GAMCA Medical Guides
+                </Link>
+              </li>
+              <li>
                 <Link href="/faqs" className="hover:text-amber-700 transition-colors">
                   Frequently Asked Questions
                 </Link>
@@ -78,9 +83,9 @@ export default function Footer() {
 
           {/* Column 3: Destination GCC Countries */}
           <div>
-            <h3 className="text-[#061224] font-bold text-base mb-4 border-l-3 border-amber-500 pl-3">
+            <p className="text-[#061224] font-bold text-base mb-4 border-l-3 border-amber-500 pl-3">
               GCC Destinations
-            </h3>
+            </p>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
               {siteConfig.destinationCountries.map((c) => (
                 <Link
@@ -97,9 +102,9 @@ export default function Footer() {
 
           {/* Column 4: Contact & Support */}
           <div>
-            <h3 className="text-[#061224] font-bold text-base mb-4 border-l-3 border-amber-500 pl-3">
+            <p className="text-[#061224] font-bold text-base mb-4 border-l-3 border-amber-500 pl-3">
               Contact Concierge
-            </h3>
+            </p>
             <ul className="space-y-3 text-xs sm:text-sm">
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-amber-600 mt-1 flex-shrink-0" />
