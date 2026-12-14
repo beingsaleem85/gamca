@@ -28,8 +28,16 @@ const bookingFaqs = [
     a: "Message us on WhatsApp before your appointment date. A slip with wrong details can be refused at the centre.",
   },
   {
+    q: "How long does it take to get my token?",
+    a: "Usually within 1 hour of submitting the form and payment. If it takes longer, contact us on WhatsApp.",
+  },
+  {
+    q: "Can I get a refund?",
+    a: "No. GAMCA tokens are non-refundable, so please check your details before you submit.",
+  },
+  {
     q: "How do I check my result after the test?",
-    a: "Results are checked on the Wafid website with your passport number. Read our GAMCA medical report check guide.",
+    a: "We do not check results for candidates. The medical centre sends your result to you by courier, and you can also see your status on the Wafid website with your passport number. Read our GAMCA medical report check guide.",
   },
 ];
 
@@ -85,7 +93,10 @@ export default function BookMedicalTokenPage() {
                   You pay the fee by {siteConfig.paymentInfo.bankName} and upload the payment screenshot.
                 </li>
                 <li>We book your appointment on Wafid at an approved medical centre in the city you chose.</li>
-                <li>You receive the token slip as a PDF on WhatsApp.</li>
+                <li>
+                  You receive the token slip as a PDF on WhatsApp, usually within 1 hour of submitting. If it takes
+                  longer, contact us on WhatsApp.
+                </li>
                 <li>
                   Print the slip and take it to the centre with your original passport, CNIC and photos. See the{" "}
                   <Link href="/required-documents" className="text-amber-700 font-semibold underline">
@@ -120,6 +131,14 @@ export default function BookMedicalTokenPage() {
                 and{" "}
                 <Link href="/medical-centers/peshawar" className="text-amber-700 font-semibold underline">Peshawar</Link>.
                 Wafid assigns the centre within your city, and we tell you which one before you travel.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="text-lg font-bold text-[#061224]">Refunds</h2>
+              <p>
+                GAMCA tokens are non-refundable. Please check your passport details, city and destination country
+                carefully before you submit.
               </p>
             </div>
 

@@ -108,6 +108,9 @@ export const blogPosts: BlogPost[] = [
       {
         q: "Is the old GAMCA website still working?",
         a: "No. Wego reports the old GAMCA site is discontinued; results are on Wafid.",
+      },      {
+        q: "Does Gamca Centre check results for me?",
+        a: "No. We book the token only. The medical centre sends your result to you by courier, and you can check your status on Wafid as shown above.",
       },
     ],
     cta: "Need a token first? [Book your GAMCA medical token](/book-medical-token).",
@@ -186,7 +189,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "Is the fee refundable if I am Unfit?",
-        a: "The medical centre's fee pays for the test itself, so ask the centre about its own policy.",
+        a: "The medical centre's fee pays for the test itself, so ask the centre about its own policy. Gamca Centre's Rs 4,500 token booking fee is non-refundable.",
       },
     ],
     cta: "[Book your GAMCA medical token](/book-medical-token) and we send the slip on WhatsApp.",
