@@ -42,6 +42,17 @@ const KPMG: BlogSource = {
 };
 const GHC: BlogSource = { name: "Gulf Health Council: Expatriates", url: "https://www.ghc.sa/en/expatriates" };
 
+const WEGO_PK: BlogSource = { name: "Wego: GAMCA Pakistan guide (2024)", url: "https://blog.wego.com/gamca-pakistan/" };
+const WEGO_SAUDI: BlogSource = { name: "Wego: Medical test for Saudi visa (2024)", url: "https://blog.wego.com/medical-test-for-saudi-visa/" };
+const FRAGOMEN_PV: BlogSource = {
+  name: "Fragomen: Saudi professional verification for Pakistani applicants (2022)",
+  url: "https://www.fragomen.com/insights/saudi-arabiapakistan-professional-verification-scheme-now-applies-to-select-pakistani-visa-applicants.html",
+};
+const UAE_GOV: BlogSource = {
+  name: "UAE government portal: Health conditions for UAE residence visa",
+  url: "https://u.ae/information-and-services/health-and-fitness/health-conditions-for-uae-residence-visa",
+};
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "gamca-medical-report-check",
@@ -456,6 +467,426 @@ export const blogPosts: BlogPost[] = [
     ],
     cta: "[Book your GAMCA medical token](/book-medical-token).",
     sources: [WEGO, CHAMBERS, KPMG],
+  },
+  {
+    slug: "gamca-medical-for-saudi-arabia",
+    title: "GAMCA Medical for Saudi Arabia from Pakistan (2026 Guide)",
+    description:
+      "GAMCA (Wafid) medical for a Saudi work visa from Pakistan: when you need it, documents, tests, fees, validity and the common mistakes that delay the visa.",
+    h1: "GAMCA Medical for Saudi Arabia from Pakistan: Full Guide",
+    urduSummary:
+      "سعودی عرب کے ورک ویزا کے لیے پاکستان سے گیمکا (وافد) میڈیکل لازمی ہے۔ پہلے وافد ٹوکن بک کریں، پھر منظور شدہ سینٹر پر ٹیسٹ دیں۔ فٹ رزلٹ 2 ماہ کے لیے کار آمد ہوتا ہے، اس لیے اسے فوراً اپنے ایجنٹ یا کمپنی کو دیں۔",
+    intro:
+      "Saudi Arabia is the biggest destination for Pakistani workers, and almost every Saudi work visa needs a GAMCA (now Wafid) medical first. This guide puts the Saudi-specific points in one place.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    body: [
+      { type: "h2", text: "Do I need the GAMCA medical for a Saudi work visa?" },
+      {
+        type: "p",
+        text: "Yes. Wego's guides say expatriates must pass a medical examination before a Saudi work visa is issued, and Pakistan is one of the countries where this is done through the Wafid (GAMCA) programme. The medical comes before the visa, not after.",
+      },
+      { type: "h2", text: "The steps in order" },
+      {
+        type: "ol",
+        items: [
+          "Your Saudi employer or agent gives you the visa details.",
+          "Book the Wafid (GAMCA) token for Saudi Arabia in the Pakistani city you prefer. See [how to get a GAMCA medical token](/blog/how-to-get-gamca-medical-token).",
+          "Take the medical at the centre named on your slip.",
+          "Check your result online with your passport number. See [GAMCA medical report check](/blog/gamca-medical-report-check).",
+          "Give the Fit result to your employer or agent so the visa process can continue.",
+        ],
+      },
+      { type: "h2", text: "Documents to take on the test day" },
+      {
+        type: "ul",
+        items: [
+          "Printed Wafid slip",
+          "Original passport and a copy",
+          "CNIC",
+          "Passport-size photos (Wego lists four; ask your centre)",
+          "Agency letter: Wego's Pakistan guide says centres ask for it for Saudi work visas",
+          "Vaccination records if your employer or the centre asks for them",
+        ],
+      },
+      {
+        type: "p",
+        text: "Our [required documents](/required-documents) page has the full checklist.",
+      },
+      { type: "h2", text: "Which tests are done?" },
+      {
+        type: "p",
+        text: "The Saudi medical is the standard GCC expatriate exam: a physical check, blood tests (including HIV, hepatitis B and C), urine and stool tests, and a chest X-ray. See the full list in [which tests are done in GAMCA medical](/blog/gamca-medical-tests-list).",
+      },
+      { type: "h2", text: "Fees and validity" },
+      {
+        type: "table",
+        headers: ["Item", "Detail", "Source"],
+        rows: [
+          ["Wafid registration (token)", "USD 10, paid online", "Wego, April 2026"],
+          ["Medical centre fee", "About PKR 22,000 to 25,000, paid at the centre", "Wego, April 2026 (estimate)"],
+          ["Slip validity", "30 days from booking", "Wego, April 2026"],
+          ["Fit certificate validity", "2 months from issue", "Wego, April 2026"],
+        ],
+        note: "Last checked: 15 December 2026. An older Wego page from 2024 says 3 months for Saudi Arabia; the 2026 guide says 2 months, so plan for 2.",
+      },
+      { type: "h2", text: "Mistakes that delay Saudi visas" },
+      {
+        type: "ul",
+        items: [
+          "Choosing the wrong destination country when booking. A slip for UAE or Qatar does not work for a Saudi visa.",
+          "A spelling difference between the slip and the passport. Ask the centre for a correction before the test.",
+          "Waiting too long after a Fit result. The certificate expires after 2 months.",
+          "Going without the agency letter, if your centre asks for one.",
+        ],
+      },
+      { type: "h2", text: "A separate skills test for some trades" },
+      {
+        type: "p",
+        text: "This is not part of the medical. Fragomen reported in 2022 that Saudi Arabia's professional verification scheme applies to some Pakistani applicants in trades such as electrician, mason and automobile technician. Ask your agent whether it applies to your job.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I do the Saudi medical in any city?",
+        a: "You choose the city when you book. The centre inside that city is assigned by the Wafid system.",
+      },
+      {
+        q: "Is the Saudi medical different from the UAE or Qatar medical?",
+        a: "The tests are largely the same GCC exam, but the slip is booked for one destination country. Book for Saudi Arabia.",
+      },
+      {
+        q: "How long does the result take?",
+        a: "Wego's 2026 guide says results usually appear within 2 to 6 days.",
+      },
+      {
+        q: "Does Gamca Centre book Saudi slips?",
+        a: "Yes. We book Wafid tokens for Saudi Arabia, UAE, Qatar, Kuwait, Oman and Bahrain, and send the slip on WhatsApp.",
+      },
+    ],
+    cta: "[Book your Saudi GAMCA medical token](/book-medical-token) and get the slip on WhatsApp.",
+    sources: [WEGO, WEGO_PK, WEGO_SAUDI, FRAGOMEN_PV],
+  },
+  {
+    slug: "gamca-medical-for-uae",
+    title: "GAMCA Medical for Dubai and UAE Work Visa from Pakistan",
+    description:
+      "Do you need a GAMCA (Wafid) medical for a Dubai or UAE work visa from Pakistan? What is done in Pakistan, what is done again in the UAE, and how to prepare.",
+    h1: "GAMCA Medical for Dubai and UAE Work Visa from Pakistan",
+    urduSummary:
+      "یو اے ای (دبئی، ابوظہبی وغیرہ) کے ورک ویزا کے لیے وافد (گیمکا) میڈیکل پاکستان میں ہوتا ہے۔ یو اے ای پہنچنے کے بعد ریذیڈنس ویزا کے لیے وہاں ایک اور میڈیکل فٹنس ٹیسٹ ہوتا ہے۔ دونوں کی تیاری ایک جیسی ہے۔",
+    intro:
+      "Workers going to Dubai often ask whether the GAMCA medical is needed at all, because they hear about a medical test inside the UAE too. The short answer: these are two different checks, and you may meet both.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    body: [
+      { type: "h2", text: "Check 1: the Wafid (GAMCA) medical in Pakistan" },
+      {
+        type: "p",
+        text: "Wego's 2026 guide lists the UAE among the GCC countries whose work and residence visas go through the Wafid programme. You book a slip for the UAE, take the test at an approved centre in Pakistan, and get a Fit or Unfit result linked to your passport.",
+      },
+      {
+        type: "p",
+        text: "Your employer or agent tells you whether your visa type needs it. If they ask for a GAMCA or Wafid slip, book it for the UAE, not for another country.",
+      },
+      { type: "h2", text: "Check 2: the medical fitness test inside the UAE" },
+      {
+        type: "p",
+        text: "After you arrive, the UAE runs its own medical fitness test for the residence visa. The UAE government portal says foreign residents must be free of communicable diseases such as HIV and tuberculosis. Some job categories are also tested for syphilis and hepatitis B, and Abu Dhabi uses a chest X-ray to screen for TB.",
+      },
+      { type: "h2", text: "Why you need both" },
+      {
+        type: "ul",
+        items: [
+          "The Wafid medical is a screening before you travel, so an Unfit result stops the process early, before you spend on tickets.",
+          "The UAE test is part of getting your residence visa and Emirates ID after arrival.",
+          "A Fit result in Pakistan does not replace the UAE test, so keep your health steady between the two.",
+        ],
+      },
+      { type: "h2", text: "How to prepare" },
+      {
+        type: "ul",
+        items: [
+          "Book the slip for the UAE and take the test within 30 days of booking.",
+          "Take the documents on our [required documents](/required-documents) list.",
+          "If you have diabetes or high blood pressure, keep it under control and take your medicines as usual. Uncontrolled sugar or pressure is one of the reasons listed for an Unfit result.",
+          "Send the Fit result to your employer quickly. It is valid for 2 months.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is the medical for Dubai different from Abu Dhabi?",
+        a: "The Wafid slip is booked for the UAE as a country. The test inside the UAE is run by each emirate's health authority, and details such as the TB X-ray differ.",
+      },
+      {
+        q: "I am going on a visit visa. Do I need GAMCA?",
+        a: "Wafid is for work and residence visas. Ask your agent if you are changing from a visit visa to a work visa.",
+      },
+      {
+        q: "Can I use a Saudi GAMCA result for the UAE?",
+        a: "No. The slip and result are for the destination country you booked.",
+      },
+    ],
+    cta: "[Book your UAE GAMCA medical token](/book-medical-token).",
+    sources: [WEGO, UAE_GOV],
+  },
+  {
+    slug: "gamca-medical-tests-list",
+    title: "GAMCA Medical Tests List 2026: Which Tests Are Done?",
+    description:
+      "Full list of tests in the GAMCA (Wafid) medical: physical exam, blood tests for HIV, hepatitis B and C, syphilis and malaria, chest X-ray, urine and stool.",
+    h1: "Which Tests Are Done in the GAMCA Medical? Full List",
+    urduSummary:
+      "گیمکا میڈیکل میں جسمانی معائنہ، خون کے ٹیسٹ (ایچ آئی وی، ہیپاٹائٹس بی اور سی، سفلس، ملیریا، شوگر، خون کا گروپ)، سینے کا ایکسرے، پیشاب اور پاخانے کا ٹیسٹ اور مختصر ذہنی معائنہ ہوتا ہے۔ ٹیسٹ سے پہلے 8 سے 10 گھنٹے خالی پیٹ رہنا بہتر ہے۔",
+    intro:
+      "Knowing what happens at the centre takes away a lot of the worry. Here is the full set of tests in the GCC expatriate medical, as listed in Wego's 2026 Wafid guide.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    body: [
+      {
+        type: "table",
+        headers: ["Part", "What is checked"],
+        rows: [
+          ["Physical exam", "Height, weight, blood pressure, general check by a doctor"],
+          ["Blood tests", "HIV, hepatitis B (surface antigen), hepatitis C (antibody), syphilis (VDRL or RPR), malaria and microfilaria, blood sugar, complete blood count, blood group"],
+          ["Chest X-ray", "Tuberculosis, active or past"],
+          ["Urine test", "Kidney function and other markers"],
+          ["Stool test", "Parasites"],
+          ["Mental status", "A short evaluation by the doctor"],
+        ],
+        note: "Source: Wego, Wafid (GAMCA) Medical 2026, April 2026. Last checked: 15 December 2026. Destination countries can add tests.",
+      },
+      { type: "h2", text: "Before the test" },
+      {
+        type: "ul",
+        items: [
+          "Wego recommends fasting for 8 to 10 hours before the blood tests. Wafid does not publish one rule for everyone, so follow your centre's instructions.",
+          "Keep taking any medicine your doctor has prescribed, and tell the centre's doctor about it.",
+          "Take the [required documents](/required-documents) and your printed slip.",
+        ],
+      },
+      { type: "h2", text: "Results that lead to Unfit" },
+      {
+        type: "p",
+        text: "Wego's guide lists conditions such as HIV, hepatitis B or C, malaria, active or past TB on the X-ray, uncontrolled diabetes or blood pressure, and severe anaemia. Read [Unfit in GAMCA medical](/blog/unfit-in-gamca-medical) for what to do if that happens.",
+      },
+      { type: "h2", text: "Women and children" },
+      {
+        type: "p",
+        text: "Older Wego guidance says pregnant women need extra paperwork, and children under 12 have a lighter check without lab tests. Ask your centre what applies before you go.",
+      },
+    ],
+    faqs: [
+      { q: "How long does the medical take?", a: "Usually a few hours at the centre, depending on how busy it is." },
+      {
+        q: "Is the same test done for every Gulf country?",
+        a: "The core GCC exam is the same. Some countries add tests or vaccination checks.",
+      },
+      {
+        q: "When do I get the result?",
+        a: "Wego's 2026 guide says 2 to 6 days in most cases. Check it with your passport number on Wafid.",
+      },
+      {
+        q: "Can I eat before the GAMCA medical?",
+        a: "Fasting for 8 to 10 hours is recommended for the blood tests. Water is usually fine; ask your centre.",
+      },
+    ],
+    cta: "Ready for the test? [Book your GAMCA medical token](/book-medical-token).",
+    sources: [WEGO, WEGO_SAUDI],
+  },
+  {
+    slug: "gamca-medical-photo-size",
+    title: "GAMCA Medical Photo Size and Background: What to Bring",
+    description:
+      "Photos for the GAMCA (Wafid) medical in Pakistan: how many to bring, size, background colour, and how to avoid being sent back from the centre.",
+    h1: "GAMCA Medical Photo Size and Background Rules",
+    urduSummary:
+      "گیمکا میڈیکل کے لیے پاسپورٹ سائز تصاویر ساتھ لے جائیں۔ ویگو کی پاکستان گائیڈ چار تصاویر نیلے بیک گراؤنڈ کے ساتھ بتاتی ہے، لیکن ہر سینٹر کی شرط مختلف ہو سکتی ہے، اس لیے پہلے سینٹر سے پوچھ لیں۔",
+    intro:
+      "Small things like photos can send you back from the centre and cost you a day. Here is what the guides say, and how to be safe.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    body: [
+      { type: "h2", text: "How many photos?" },
+      {
+        type: "p",
+        text: "Wego's Pakistan guide says to bring four passport-size photos. Its 2026 Wafid guide says to bring passport-size photos and check your centre's own requirements. Four is the safe number.",
+      },
+      { type: "h2", text: "Size and background" },
+      {
+        type: "table",
+        headers: ["Point", "What to do"],
+        rows: [
+          ["Size", "Standard Pakistani passport size, the same as for your passport application"],
+          ["Background", "Wego's Pakistan guide says blue. Some centres accept white, so ask yours."],
+          ["Look", "Recent photo, face clearly visible, no dark glasses"],
+          ["Print", "Clear print on photo paper, not a photocopy"],
+        ],
+        note: "Last checked: 15 December 2026. Centres set their own rules; call the centre on your slip if unsure.",
+      },
+      { type: "h2", text: "Tips" },
+      {
+        type: "ul",
+        items: [
+          "Get the photos made a day before, not on the morning of the test.",
+          "Keep two extra photos in your bag for the visa process later.",
+          "Find your centre's phone number on our [medical centres page](/medical-centers) and ask about photos when you confirm the test day.",
+        ],
+      },
+      { type: "h2", text: "The rest of the documents" },
+      {
+        type: "p",
+        text: "Photos are only one item. See the full [required documents](/required-documents) list, including the printed slip, passport and CNIC.",
+      },
+    ],
+    faqs: [
+      { q: "Can I use a mobile phone photo?", a: "Take printed photos. Centres attach them to your file." },
+      {
+        q: "Do I need photos to book the token?",
+        a: "When we book for you, you send passport details on our form. The centre asks for printed photos on the test day.",
+      },
+      { q: "Is a white background accepted?", a: "Some centres accept it. Ask the centre named on your slip." },
+    ],
+    cta: "[Book your GAMCA medical token](/book-medical-token) and we send the slip on WhatsApp.",
+    sources: [WEGO, WEGO_PK],
+  },
+  {
+    slug: "gamca-medical-centers-lahore",
+    title: "GAMCA Medical Centres in Lahore 2026: List and Tips",
+    description:
+      "All 21 Wafid (GAMCA) approved medical centres in Lahore, by area, with tips for the test day: when to go, what to bring and how the centre is assigned.",
+    h1: "GAMCA Medical Centres in Lahore: List and Test-Day Tips",
+    urduSummary:
+      "لاہور میں وافد کے 21 منظور شدہ میڈیکل سینٹر ہیں، زیادہ تر جوہر ٹاؤن، علامہ اقبال ٹاؤن، گارڈن ٹاؤن اور ماڈل ٹاؤن میں۔ سینٹر وافد سسٹم خود دیتا ہے۔ صبح جلدی جائیں اور جانے سے پہلے سینٹر کو فون کر کے وقت پوچھ لیں۔",
+    intro:
+      "Lahore has more GAMCA centres than most Pakistani cities, and most of them sit close together in a few areas. Here is the list from the official Wafid directory, grouped by area, with practical tips.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    body: [
+      { type: "h2", text: "Can I choose my centre?" },
+      {
+        type: "p",
+        text: "No. You choose Lahore as your city when you book, and the Wafid system assigns the centre. Your slip shows which one. See [how to get a GAMCA medical token](/blog/how-to-get-gamca-medical-token).",
+      },
+      { type: "h2", text: "Approved centres by area" },
+      {
+        type: "table",
+        headers: ["Area", "Centres"],
+        rows: [
+          [
+            "Johar Town",
+            "AL Safa Medical Center, Bestway Medical Clinic, Everest Diagnostic Center, Hum Medical & Diagnostic Center, IMC Diagnostic Center, Infinity Diagnostic Center, Iqra Medical Complex, National Diagnostic Centre, Opal Diagnostic Centre, Ridan Diagnostic Centre, Taj Medical Travellers Clinic",
+          ],
+          ["Allama Iqbal Town", "Advanced Medical Diagnostic Center, Asslaam Diagnostic Centre"],
+          ["Garden Town", "Paramount Medical Clinic, Quest Medical Centre"],
+          ["Model Town and Faisal Town", "North Star Medical Diagnostics, Fatima Diagnostic Center"],
+          ["Muslim Town", "Canal View Diagnostic Center, Wafi Medical Clinic"],
+          ["Quaid-e-Azam Town (College Road)", "Atlantic Medical Center"],
+          ["Valencia Town", "Medcare Diagnostics"],
+        ],
+        note: "Source: Wafid official directory, as listed on our site. Last checked: 15 December 2026. Addresses and phone numbers are on the [Lahore centres page](/medical-centers/lahore).",
+      },
+      { type: "h2", text: "Timings: call before you go" },
+      {
+        type: "p",
+        text: "Centres set their own hours and the Wafid directory does not publish them. Call the centre on your slip the day before to confirm its timing and whether you should come fasting. Most of the work, including blood samples, happens in the morning, so going early usually means a shorter wait.",
+      },
+      { type: "h2", text: "Test-day tips for Lahore" },
+      {
+        type: "ul",
+        items: [
+          "Johar Town has the most centres. If yours is there, allow extra time for traffic on the Main Boulevard and Canal Road.",
+          "Fast for 8 to 10 hours before the blood tests if the centre asks.",
+          "Take the printed slip, passport, CNIC and photos. See [required documents](/required-documents).",
+          "Pay the centre's fee there. See [GAMCA medical fee in Pakistan](/blog/gamca-medical-fee-pakistan).",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How many GAMCA centres are in Lahore?", a: "21, according to the Wafid directory listed on our site." },
+      {
+        q: "Can I change the centre on my slip?",
+        a: "The system assigns it. Ask whoever booked the slip about the options before the test day.",
+      },
+      {
+        q: "Are the centres open on Sunday?",
+        a: "It depends on the centre. Call the number on our Lahore centres page.",
+      },
+    ],
+    cta: "Testing in Lahore? [Book your GAMCA medical token](/book-medical-token).",
+    sources: [WEGO],
+  },
+  {
+    slug: "fake-gamca-agent",
+    title: "How to Spot a Fake GAMCA Agent and Book Safely (2026)",
+    description:
+      "Warning signs of a fake GAMCA (Wafid) agent or slip, how to check a slip yourself, and what an honest booking service does and does not do.",
+    h1: "How to Spot a Fake GAMCA Agent (and Book Safely)",
+    urduSummary:
+      "اصلی وافد سلپ صرف وافد کے سرکاری پورٹل سے بنتی ہے اور فیس ادا ہونے کے بعد جاری ہوتی ہے۔ کوئی بھی شخص پیسوں کے بدلے ان فٹ کو فٹ نہیں کر سکتا۔ آپ چاہیں تو ٹوکن خود بھی وافد پر بک کر سکتے ہیں۔",
+    intro:
+      "People going abroad are an easy target, because one delay can cost them the job. Here is how the real Wafid process works, so a fake offer stands out.",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    body: [
+      { type: "h2", text: "How the real process works" },
+      {
+        type: "ul",
+        items: [
+          "Slips are made only on the official Wafid portal, and the slip is generated after the registration fee is paid (Wego, 2026).",
+          "The medical centre is assigned by the system, not by an agent.",
+          "Results are checked on the official Wafid site with your passport number and nationality.",
+          "The old GAMCA website is no longer in service. Links to it are not the real portal.",
+        ],
+      },
+      { type: "h2", text: "Warning signs" },
+      {
+        type: "ul",
+        items: [
+          "Someone offers to turn an Unfit result into Fit for money. This is fraud and can get your passport blacklisted.",
+          "No slip, or a slip only as a photo with details that do not match your passport.",
+          "A promise of a \"guaranteed Fit\" or a test without visiting the centre.",
+          "Pressure to pay a large amount in cash with no receipt.",
+          "A centre name on the slip that is not in the official list. Check our [approved medical centres](/medical-centers).",
+        ],
+      },
+      { type: "h2", text: "Check your slip yourself" },
+      {
+        type: "ol",
+        items: [
+          "Compare your name, passport number and destination country with your passport.",
+          "Check that the centre on the slip is in the approved list for your city.",
+          "After the test, check your status on the official Wafid site. See [GAMCA medical report check](/blog/gamca-medical-report-check).",
+        ],
+      },
+      { type: "h2", text: "You can book it yourself" },
+      {
+        type: "p",
+        text: "You do not need an agent. With an international payment card you can book on the Wafid portal yourself, as explained in [how to get a GAMCA medical token](/blog/how-to-get-gamca-medical-token).",
+      },
+      { type: "h2", text: "What an honest booking service does" },
+      {
+        type: "p",
+        text: "A service such as Gamca Centre books the same official Wafid slip for you, which helps if you have no card for online payments. We charge Rs 4,500, send the slip on WhatsApp, and do not touch your test or result. The medical centre does the test and sends the result.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Gamca Centre the official Wafid website?",
+        a: "No. We are an independent booking service. The official portal is run by the Gulf Health Council's Wafid programme.",
+      },
+      {
+        q: "Can anyone get me a Fit result?",
+        a: "No. Only the medical centre's examination decides the result, and buying one is fraud.",
+      },
+      {
+        q: "What should I do if I paid a fake agent?",
+        a: "Keep the payment proof and chats, and report it to the FIA. Then book a real slip on Wafid or through a service you trust.",
+      },
+    ],
+    cta: "Book safely: [get your official Wafid slip through Gamca Centre](/book-medical-token).",
+    sources: [WEGO, WEGO_PK, GHC],
   },
 ];
 

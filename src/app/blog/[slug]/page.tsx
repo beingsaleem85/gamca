@@ -179,7 +179,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                         </tbody>
                       </table>
                     </div>
-                    {block.note && <p className="text-xs text-slate-500">{block.note}</p>}
+                    {block.note && <p className="text-xs text-slate-500"><RichText text={block.note} /></p>}
                   </div>
                 );
             }
