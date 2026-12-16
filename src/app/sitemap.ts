@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { getAllMedicalCenters, getAllCitySlugs } from "@/lib/medical-centers";
+import { getAllMedicalCenters, getAllCitySlugs, isCenterNoIndex } from "@/lib/medical-centers";
 import { blogPosts } from "@/data/blog-posts";
 
 // Date the page content last changed. Update it when you edit those pages,
 // so Google sees a real change date instead of the build time.
 const PAGES_UPDATED = "2026-12-15";
 const CENTERS_UPDATED = "2026-12-15";
+const CENTER_PAGES_UPDATED = "2026-12-16";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -39,13 +40,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const seen = new Set<string>();
   const centerPages = getAllMedicalCenters()
     .filter((center) => {
+      // Pages kept out of Google (no street address yet) stay out of the sitemap too.
+      if (isCenterNoIndex(center)) return false;
       if (seen.has(center.slug)) return false;
       seen.add(center.slug);
       return true;
     })
     .map((center) => ({
       url: `${baseUrl}/medical-centers/${center.slug}`,
-      lastModified: CENTERS_UPDATED,
+      lastModified: CENTER_PAGES_UPDATED,
     }));
 
   const postPages = blogPosts.map((post) => ({

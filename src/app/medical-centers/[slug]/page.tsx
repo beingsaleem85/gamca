@@ -7,6 +7,14 @@ import {
   getCityBySlug,
   getAllCitySlugs,
   slugifyCity,
+  getCityGuide,
+  getCleanAddress,
+  getCenterArea,
+  getCityProvince,
+  isCenterNoIndex,
+  getSimilarNamedCenters,
+  getNearbyCenters,
+  getAreaCount,
 } from "@/lib/medical-centers";
 import { siteConfig } from "@/config/site";
 import { constructMetadata } from "@/lib/metadata";
@@ -63,10 +71,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
 
+  const area = getCenterArea(center);
+  const where = area ? `${area}, ${center.city}` : center.city;
   return constructMetadata({
-    title: `${center.name} – Wafid Medical Center in ${center.city} | Gamca Centre`,
-    description: `${center.name} is an official Wafid/GAMCA medical examination center in ${center.city}, Pakistan. Address, contact details & appointment booking assistance for GCC visa medical tests.`,
+    title: `${center.name}, ${center.city}: GAMCA Medical Centre Address & Phone | Gamca Centre`,
+    description: `${center.name} in ${where} is a Wafid (GAMCA) approved medical centre. See its address, phone, nearby centres and how to get your GAMCA medical token.`,
     path: `/medical-centers/${center.slug}`,
+    noIndex: isCenterNoIndex(center),
+    follow: true,
   });
 }
 
@@ -123,9 +135,26 @@ export default async function MedicalCenterSlugPage({ params }: PageProps) {
   }
 
   const citySlug = slugifyCity(center.city);
-  const fullAddress = [center.addressLine1, center.addressLine2, center.city, "Pakistan"]
+  const cleanAddress = getCleanAddress(center);
+  const cityInAddress = cleanAddress.toLowerCase().includes(center.city.toLowerCase().slice(0, 5));
+  const fullAddress = [cleanAddress, cityInAddress ? "" : center.city, "Pakistan"]
     .filter(Boolean)
     .join(", ");
+  const area = getCenterArea(center);
+  const province = getCityProvince(center.city);
+  const areaCount = getAreaCount(center);
+  const { sameArea, others, cityTotal } = getNearbyCenters(center);
+  const similar = getSimilarNamedCenters(center);
+  const cityGuide = getCityGuide(center.city);
+  const listedContacts = [
+    center.phone ? "a phone number" : "",
+    center.email ? "an email address" : "",
+    center.website ? "a website" : "",
+  ].filter(Boolean);
+  const contactList =
+    listedContacts.length > 1
+      ? `${listedContacts.slice(0, -1).join(", ")} and ${listedContacts[listedContacts.length - 1]}`
+      : listedContacts[0];
 
   const medicalClinicSchema = {
     "@context": "https://schema.org",
@@ -133,11 +162,13 @@ export default async function MedicalCenterSlugPage({ params }: PageProps) {
     name: center.name,
     address: {
       "@type": "PostalAddress",
-      streetAddress: [center.addressLine1, center.addressLine2].filter(Boolean).join(", "),
+      streetAddress: cleanAddress,
       addressLocality: center.city,
+      ...(province ? { addressRegion: province } : {}),
       addressCountry: "PK",
     },
     telephone: center.phone,
+    ...(center.email ? { email: center.email } : {}),
     ...(center.website ? { url: center.website } : {}),
   };
 
@@ -275,6 +306,118 @@ export default async function MedicalCenterSlugPage({ params }: PageProps) {
                   </div>
                 )}
               </div>
+            </div>
+
+            {/* About this centre: built only from the Wafid directory record */}
+            <div className="space-y-3">
+              <h2 className="text-lg font-bold text-[#061224] pb-2 border-b border-slate-100 flex items-center gap-2">
+                <Info className="w-5 h-5 text-amber-600" />
+                About {center.name}
+              </h2>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                {center.name} is a Wafid (GAMCA) approved medical centre in {center.city}
+                {area ? <> ({area})</> : null}
+                {province && province !== center.city ? <>, {province}</> : null}. It is one of{" "}
+                {cityTotal} approved centres in {center.city}
+                {area && areaCount > 1 ? (
+                  <>
+                    , and one of {areaCount} in the {area} area
+                  </>
+                ) : null}
+                .
+              </p>
+              {contactList && (
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  The Wafid directory lists {contactList} for this centre. It does not list opening hours, fees
+                  or whether walk-ins are accepted, so call {center.phone ? <strong>{center.phone}</strong> : "the centre"}{" "}
+                  before you go to confirm the timing for your appointment.
+                </p>
+              )}
+              <p className="text-sm text-slate-700 leading-relaxed">
+                You cannot book {center.name} directly through Wafid. When you book a token for {center.city}, the
+                Wafid system picks one of the {cityTotal} centres and prints its name and address on your slip, so
+                only come here if your slip names {center.name}.
+              </p>
+            </div>
+
+            {similar.length > 0 && (
+              <div className="p-5 bg-sky-50 border border-sky-200 rounded-2xl text-sm text-slate-700 space-y-2">
+                <h2 className="font-bold text-[#061224] text-sm">Similar names, different clinics</h2>
+                <p className="leading-relaxed">
+                  {center.name} in {center.city} is not the same clinic as:
+                </p>
+                <ul className="list-disc pl-5 space-y-1">
+                  {similar.map((c) => (
+                    <li key={c.id}>
+                      <Link href={`/medical-centers/${c.slug}`} className="text-amber-700 font-semibold hover:underline">
+                        {c.name}
+                      </Link>{" "}
+                      in {c.city}
+                      {getCenterArea(c) ? <> ({getCenterArea(c)})</> : null}
+                    </li>
+                  ))}
+                </ul>
+                <p className="leading-relaxed">Check the centre name and city on your slip before you travel.</p>
+              </div>
+            )}
+
+            {/* Nearby centres in the same city */}
+            {(sameArea.length > 0 || others.length > 0) && (
+              <div className="space-y-3">
+                <h2 className="text-lg font-bold text-[#061224] pb-2 border-b border-slate-100 flex items-center gap-2">
+                  <Building2 className="w-5 h-5 text-amber-600" />
+                  {sameArea.length > 0 && area
+                    ? `Other GAMCA centres in ${area}, ${center.city}`
+                    : `Other GAMCA centres in ${center.city}`}
+                </h2>
+                <ul className="divide-y divide-slate-100 text-sm">
+                  {[...sameArea, ...others].map((c) => (
+                    <li key={c.id} className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <Link href={`/medical-centers/${c.slug}`} className="font-semibold text-[#061224] hover:text-amber-700">
+                        {c.name}
+                      </Link>
+                      <span className="text-xs text-slate-500">{getCenterArea(c) ?? c.city}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={`/medical-centers/${citySlug}`} className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:underline">
+                  See all {cityTotal} GAMCA medical centres in {center.city} <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            )}
+
+            {/* Getting there, city-level note */}
+            <div className="space-y-2">
+              <h2 className="text-lg font-bold text-[#061224] pb-2 border-b border-slate-100 flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-amber-600" />
+                Where GAMCA centres are in {center.city}
+              </h2>
+              <p className="text-sm text-slate-700 leading-relaxed">{cityGuide.districts}</p>
+            </div>
+
+            {/* What happens at the medical */}
+            <div className="space-y-2">
+              <h2 className="text-lg font-bold text-[#061224] pb-2 border-b border-slate-100 flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-amber-600" />
+                What happens at your GAMCA medical
+              </h2>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Every Wafid approved centre, including {center.name}, follows the same GCC health screening. It
+                usually includes a physical examination, blood tests, a urine test, a chest X-ray and a vision
+                check. The centre sends the result to the Wafid system, and you can check it online with your
+                passport number.
+              </p>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                See the{" "}
+                <Link href="/blog/gamca-medical-tests-list" className="text-amber-700 font-semibold hover:underline">
+                  full GAMCA medical tests list
+                </Link>{" "}
+                and{" "}
+                <Link href="/blog/gamca-medical-report-check" className="text-amber-700 font-semibold hover:underline">
+                  how to check your GAMCA medical report
+                </Link>
+                .
+              </p>
             </div>
 
             {/* Map & Directions Section */}

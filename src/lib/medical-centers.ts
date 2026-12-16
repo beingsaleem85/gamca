@@ -1,4 +1,5 @@
 import medicalCentersData from "@/data/medical-centers.json";
+import { centerAreas, NO_STREET_ADDRESS, cityProvince } from "@/data/center-areas";
 
 export interface MedicalCenter {
   id: string;
@@ -199,4 +200,99 @@ export function getNearbyCities(cityName: string): { city: string; slug: string 
     city: c,
     slug: slugifyCity(c),
   }));
+}
+
+// ---------------------------------------------------------------------------
+// Per-centre details for the centre pages. Everything here is worked out from
+// the Wafid directory record itself (address, contact fields, city), so no
+// timings, fees or other facts are added that the record does not hold.
+// ---------------------------------------------------------------------------
+
+
+const ADMIN_SEGMENT =
+  /(\b(tehsil|district|division)\s*$|^\s*(khyber pakhtunkhwa|punjab|sindh|pakistan|islamabad capital territory|zone 1)\s*\.?\s*$|^\s*\d{5}\s*$)/i;
+
+/** Remove geocoder filler (tehsil, district, postcode) and phone/fax lines from an address. */
+export function getCleanAddress(center: MedicalCenter): string {
+  const lines = [center.addressLine1, center.addressLine2]
+    .filter((l): l is string => Boolean(l && l.trim() && l.trim() !== "-"))
+    .filter((l) => !/phone|fax/i.test(l));
+  const unique = lines.filter((l, i) => lines.indexOf(l) === i);
+  const parts = unique
+    .join(", ")
+    .split(",")
+    .map((p) => p.trim().replace(/^[-–]\s*/, ""))
+    .filter((p) => p && !ADMIN_SEGMENT.test(p));
+  const seen = new Set<string>();
+  const deduped = parts.filter((p) => {
+    const key = p.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return deduped.join(", ");
+}
+
+export function getCenterArea(center: MedicalCenter): string | undefined {
+  const area = centerAreas[center.id];
+  if (!area || area.toLowerCase() === center.city.toLowerCase()) return undefined;
+  return area;
+}
+
+export function getCityProvince(city: string): string | undefined {
+  return cityProvince[city];
+}
+
+/** True when the record has no street-level address, so the page stays out of Google. */
+export function isCenterNoIndex(center: MedicalCenter): boolean {
+  return NO_STREET_ADDRESS.has(center.id);
+}
+
+const GENERIC_NAME_WORDS = new Set([
+  "al", "diagnostic", "diagnostics", "center", "centre", "medical", "clinic", "clinical",
+  "services", "service", "health", "healthcare", "lab", "labs", "laboratory", "and",
+  "complex", "medcare", "care",
+]);
+
+function nameKey(name: string): string {
+  const words = name
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !GENERIC_NAME_WORDS.has(w));
+  return words[0] ?? "";
+}
+
+/** Other centres whose name starts the same way (e.g. Express Medical Center vs Centre). */
+export function getSimilarNamedCenters(center: MedicalCenter): MedicalCenter[] {
+  const key = nameKey(center.name);
+  if (key.length < 3) return [];
+  return getAllMedicalCenters().filter(
+    (c) => c.id !== center.id && nameKey(c.name) === key
+  );
+}
+
+/** Centres in the same city: same area first, then the rest of the city. */
+export function getNearbyCenters(
+  center: MedicalCenter,
+  limit = 6
+): { sameArea: MedicalCenter[]; others: MedicalCenter[]; cityTotal: number } {
+  const area = centerAreas[center.id];
+  const inCity = getAllMedicalCenters().filter(
+    (c) => c.city === center.city && c.id !== center.id
+  );
+  const sameArea = area ? inCity.filter((c) => centerAreas[c.id] === area) : [];
+  const others = inCity.filter((c) => !sameArea.includes(c));
+  const shownSame = sameArea.slice(0, limit);
+  const shownOthers = others.slice(0, Math.max(0, limit - shownSame.length));
+  return { sameArea: shownSame, others: shownOthers, cityTotal: inCity.length + 1 };
+}
+
+/** How many centres in the city share this centre's area (including itself). */
+export function getAreaCount(center: MedicalCenter): number {
+  const area = centerAreas[center.id];
+  if (!area) return 1;
+  return getAllMedicalCenters().filter(
+    (c) => c.city === center.city && centerAreas[c.id] === area
+  ).length;
 }

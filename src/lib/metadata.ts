@@ -7,6 +7,8 @@ export interface ConstructMetadataProps {
   path?: string;
   image?: string;
   noIndex?: boolean;
+  /** With noIndex: still let Google follow the page's links. */
+  follow?: boolean;
 }
 
 export function constructMetadata({
@@ -15,6 +17,7 @@ export function constructMetadata({
   path = "",
   image = "/logo.png",
   noIndex = false,
+  follow = false,
 }: ConstructMetadataProps): Metadata {
   const baseUrl = siteConfig.url;
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
@@ -53,7 +56,7 @@ export function constructMetadata({
     ...(noIndex && {
       robots: {
         index: false,
-        follow: false,
+        follow,
       },
     }),
   };
