@@ -41,12 +41,8 @@ export const siteConfig = {
     { code: "YEM", name: "Yemen", flag: "🇾🇪" },
   ],
   visaTypes: [
-    "Employment Visa",
     "Work Visa",
     "Family Visa",
-    "Residence Visa",
-    "Visit / Transit Visa",
-    "Other",
   ],
   positions: [
     "Worker",
